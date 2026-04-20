@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Spectruss AI Live</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+		:root {
+			--navy: #01213e;
+			--purple: #584d86;
+			--coral: #f18a7f;
+			--gold: #ffd688;
+			--white: #ffffff;
+		}
+		body {
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			background: var(--white);
+			color: var(--navy);
+		}
+
+		/* NAV */
+		nav {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 1.25rem 2.5rem;
+			background: var(--navy);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+		}
+		.logo {
+			font-size: 1.5rem;
+			font-weight: 900;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--white);
+		}
+		.logo img{
+			height:140px;
+		}
+		.logo span {
+			color: var(--gold);
+		}
+
+		/* HERO */
+		.hero {
+			background: var(--navy);
+			display: flex;
+			align-items: stretch;
+			min-height: 82vh;
+			position: relative;
+			overflow: hidden;
+		}
+		.hero-left {
+			flex: 1 1 55%;
+			position: relative;
+			min-height: 500px;
+
+			background-image: url("https://assets.cdn.filesafe.space/TKgGptvmqhh1PpxzM8RM/media/69bb387b97757beeb74f4a70.jpg");
+			background-size: cover;
+			background-position: center 15%;
+		}
+		.hero-left img {
+		}
+		.hero-left-overlay {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				to right,
+				rgba(1, 33, 62, 0) 60%,
+				rgba(1, 33, 62, 1) 100%
+			);
+			background-position: right center;
+		}
+		.hero-right {
+			flex: 0 0 48%;
+			display: flex;
+			align-items: center;
+			padding: 5rem 5rem 5rem 3rem;
+			position: relative;
+			z-index: 1;
+		}
+		.hero-right-inner {
+			max-width: 480px;
+		}
+		.event-tag {
+			display: inline-block;
+			background: rgba(255, 214, 136, 0.12);
+			border: 1px solid rgba(255, 214, 136, 0.4);
+			color: var(--gold);
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			padding: 0.4rem 1rem;
+			border-radius: 4px;
+			margin-bottom: 1.5rem;
+		}
+		.hero-right h1 {
+			font-size: clamp(2.2rem, 4vw, 3.2rem);
+			font-weight: 900;
+			line-height: 1.05;
+			color: var(--white);
+			letter-spacing: -0.01em;
+			margin-bottom: 0.5rem;
+		}
+		.hero-right h1 em {
+			font-style: normal;
+			color: var(--gold);
+		}
+		.hero-sub {
+			font-size: 0.78rem;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--coral);
+			margin-bottom: 1.5rem;
+		}
+		.hero-desc {
+			font-size: 1rem;
+			line-height: 1.8;
+			color: rgba(255, 255, 255, 0.72);
+			margin-bottom: 0;
+		}
+
+		@media (max-width: 768px) {
+			.hero {
+				flex-direction: column;
+			}
+			.hero-left {
+				flex: 0 0 300px;
+				min-height: 300px;
+			}
+			.hero-left-overlay {
+				background: linear-gradient(
+					to bottom,
+					rgba(1, 33, 62, 0) 50%,
+					rgba(1, 33, 62, 1) 100%
+				);
+			}
+			.hero-right {
+				flex: none;
+				padding: 3rem 2rem;
+			}
+		}
+
+		/* SIGNUP SECTION */
+		.signup-section {
+			background: var(--purple);
+			padding: 4.5rem 2rem;
+		}
+		.signup-inner {
+			max-width: 580px;
+			margin: 0 auto;
+			text-align: center;
+		}
+		.signup-inner .s-label {
+			display: block;
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: rgba(255, 255, 255, 0.55);
+			margin-bottom: 0.75rem;
+		}
+		.signup-inner h2 {
+			font-size: clamp(1.6rem, 3vw, 2.1rem);
+			font-weight: 800;
+			color: var(--white);
+			margin-bottom: 0.65rem;
+			line-height: 1.2;
+		}
+		.signup-inner .signup-desc {
+			font-size: 0.97rem;
+			line-height: 1.7;
+			color: rgba(255, 255, 255, 0.65);
+			margin-bottom: 2rem;
+		}
+		.form-row {
+			display: flex;
+			gap: 1rem;
+			margin-bottom: 0.85rem;
+		}
+		@media (max-width: 520px) {
+			.form-row {
+				flex-direction: column;
+			}
+		}
+		.field {
+			display: flex;
+			flex-direction: column;
+			gap: 0.3rem;
+			flex: 1;
+			text-align: left;
+		}
+		.field label {
+			font-size: 0.7rem;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: rgba(255, 255, 255, 0.45);
+		}
+		.field input {
+			background: rgba(255, 255, 255, 0.1);
+			border: 1.5px solid rgba(255, 255, 255, 0.2);
+			border-radius: 6px;
+			padding: 0.78rem 1rem;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			font-size: 0.97rem;
+			color: var(--white);
+			outline: none;
+			transition: border-color 0.2s;
+		}
+		.field input::placeholder {
+			color: rgba(255, 255, 255, 0.35);
+		}
+		.field input:focus {
+			border-color: var(--gold);
+		}
+		.btn-signup {
+			width: 100%;
+			background: var(--gold);
+			color: var(--navy);
+			border: none;
+			border-radius: 6px;
+			padding: 0.95rem;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			font-size: 1rem;
+			font-weight: 800;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			cursor: pointer;
+			transition:
+				background 0.2s,
+				transform 0.1s;
+			margin-top: 0.4rem;
+		}
+		.btn-signup:hover {
+			background: #ffe4a0;
+		}
+		.btn-signup:active {
+			transform: scale(0.98);
+		}
+		.privacy {
+			font-size: 0.75rem;
+			color: rgba(255, 255, 255, 0.3);
+			margin-top: 0.75rem;
+		}
+
+		/* WHAT WE COVER */
+		.covers-section {
+			background: var(--white);
+			padding: 5rem 2rem;
+		}
+		.covers-inner {
+			max-width: 900px;
+			margin: 0 auto;
+		}
+		.section-label {
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--purple);
+			margin-bottom: 0.75rem;
+		}
+		.section-title {
+			font-size: clamp(1.5rem, 3vw, 2rem);
+			font-weight: 800;
+			color: var(--navy);
+			margin-bottom: 2.25rem;
+			line-height: 1.2;
+		}
+		.covers-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1.25rem;
+		}
+		@media (max-width: 560px) {
+			.covers-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+		.cover-item {
+			background: var(--navy);
+			border-radius: 10px;
+			padding: 1.75rem 1.5rem;
+			display: flex;
+			gap: 1rem;
+			align-items: flex-start;
+		}
+		.cover-num {
+			font-size: 1.6rem;
+			font-weight: 900;
+			color: var(--gold);
+			line-height: 1;
+			flex-shrink: 0;
+			opacity: 0.4;
+		}
+		.cover-item p {
+			font-size: 0.97rem;
+			line-height: 1.65;
+			color: rgba(255, 255, 255, 0.82);
+			font-weight: 500;
+			padding-top: 2px;
+		}
+
+		/* HOST */
+		.host-section {
+			background: #f5f6f8;
+			padding: 5rem 2rem;
+			border-top: 1px solid rgba(1, 33, 62, 0.08);
+		}
+		.host-inner {
+			max-width: 900px;
+			margin: 0 auto;
+		}
+		.host-card {
+			display: flex;
+			gap: 2.5rem;
+			align-items: flex-start;
+			background: var(--white);
+			border-radius: 14px;
+			padding: 2.5rem;
+			border: 1px solid rgba(1, 33, 62, 0.08);
+		}
+		@media (max-width: 600px) {
+			.host-card {
+				flex-direction: column;
+			}
+		}
+		.host-photo-wrap {
+			flex-shrink: 0;
+		}
+		.host-photo-placeholder {
+			width: 150px;
+			height: 175px;
+			border-radius: 10px;
+			background: linear-gradient(135deg, var(--purple) 0%, #3d3463 100%);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			border: 3px solid rgba(88, 77, 134, 0.25);
+		}
+
+		.host-photo-placeholder img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 7px;
+		}
+		.host-photo-placeholder .initials {
+			font-size: 2rem;
+			font-weight: 900;
+			color: var(--gold);
+			letter-spacing: 0.05em;
+		}
+		.host-photo-placeholder .ph-label {
+			font-size: 0.62rem;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: rgba(255, 255, 255, 0.4);
+		}
+		.host-info .host-name {
+			font-size: 1.3rem;
+			font-weight: 800;
+			color: var(--navy);
+			margin-bottom: 0.2rem;
+		}
+		.host-info .host-role {
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--coral);
+			margin-bottom: 1rem;
+		}
+		.host-info p {
+			font-size: 0.97rem;
+			line-height: 1.8;
+			color: rgba(1, 33, 62, 0.65);
+		}
+
+		/* FOOTER */
+		footer {
+			background: var(--navy);
+			text-align: center;
+			padding: 2rem;
+			font-size: 0.78rem;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+			color: rgba(255, 255, 255, 0.25);
+			text-transform: uppercase;
+			border-top: 1px solid rgba(255, 255, 255, 0.06);
+		}
+
+		/* MODAL */
+		.modal-overlay {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background: rgba(1, 33, 62, 0.82);
+			z-index: 999;
+			align-items: center;
+			justify-content: center;
+			padding: 1rem;
+		}
+		.modal-overlay.active {
+			display: flex;
+		}
+		.modal {
+			background: var(--white);
+			border-radius: 16px;
+			padding: 2.5rem 2rem;
+			max-width: 400px;
+			width: 100%;
+			text-align: center;
+		}
+		.modal-icon {
+			width: 62px;
+			height: 62px;
+			border-radius: 50%;
+			background: var(--navy);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 0 auto 1.25rem;
+		}
+		.modal-icon svg {
+			width: 28px;
+			height: 28px;
+		}
+		.modal h2 {
+			font-size: 1.4rem;
+			font-weight: 800;
+			color: var(--navy);
+			margin-bottom: 0.75rem;
+		}
+		.modal p {
+			font-size: 0.95rem;
+			line-height: 1.75;
+			color: rgba(1, 33, 62, 0.65);
+			margin-bottom: 1.5rem;
+		}
+		.modal a {
+			color: var(--purple);
+			font-weight: 700;
+		}
+		.modal-btn {
+			background: var(--navy);
+			color: var(--gold);
+			border: none;
+			border-radius: 8px;
+			padding: 0.85rem 2rem;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			font-size: 0.9rem;
+			font-weight: 800;
+			letter-spacing: 0.07em;
+			text-transform: uppercase;
+			cursor: pointer;
+			display: block;
+			width: 100%;
+			margin-bottom: 0.75rem;
+			transition: background 0.2s;
+		}
+		.modal-btn:hover {
+			background: var(--purple);
+		}
+		.modal-close {
+			font-size: 0.8rem;
+			color: rgba(1, 33, 62, 0.35);
+			cursor: pointer;
+			background: none;
+			border: none;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+		}
+		.modal-close:hover {
+			color: rgba(1, 33, 62, 0.6);
+		}
+	</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+	<div class="logo">
+		<img
+			src="https://assets.cdn.filesafe.space/TKgGptvmqhh1PpxzM8RM/media/69bb1418d3a72b92342ea56f.svg"
+			alt="Spectruss Logo" />
+	</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+	<div class="hero-left">
+		<div class="hero-left-overlay"></div>
+	</div>
+	<div class="hero-right">
+		<div class="hero-right-inner">
+			<div class="event-tag">Monthly Livestream</div>
+			<h1>Spectruss<br /><em>AI Live</em></h1>
+			<p class="hero-sub">Cut Through the Noise. Keep Up with AI.</p>
+			<p class="hero-desc">
+				Every month, the rules change. New tools, new applications, new
+				ways businesses are winning (and losing) because of AI.
+				Spectruss AI Live is your monthly hour to cut through the noise,
+				understand what's actually happening, and figure out what it
+				means for you and your business.
+			</p>
+		</div>
+	</div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup-section">
+	<div class="signup-inner">
+		<span class="s-label">Free Livestream</span>
+		<h2>Reserve Your Spot</h2>
+		<p class="signup-desc">
+			Get the stream link delivered to your inbox the moment we go live.
+		</p>
+
+		<iframe
+			src="https://api.leadconnectorhq.com/widget/form/ZBQcXgLxFRsom7hjtmWQ"
+			style="width: 100%; height: 100%; border: none; border-radius: 3px"
+			id="inline-ZBQcXgLxFRsom7hjtmWQ"
+			data-layout="{'id':'INLINE'}"
+			data-trigger-type="alwaysShow"
+			data-trigger-value=""
+			data-activation-type="alwaysActivated"
+			data-activation-value=""
+			data-deactivation-type="neverDeactivate"
+			data-deactivation-value=""
+			data-form-name="Reserve Your Spot"
+			data-height="360"
+			data-layout-iframe-id="inline-ZBQcXgLxFRsom7hjtmWQ"
+			data-form-id="ZBQcXgLxFRsom7hjtmWQ"
+			title="Reserve Your Spot">
+		</iframe>
+		<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+	</div>
+</section>
+
+<!-- WHAT WE COVER -->
+<section class="covers-section">
+	<div class="covers-inner">
+		<p class="section-label">Each Month</p>
+		<h2 class="section-title">What We Cover</h2>
+		<div class="covers-grid">
+			<div class="cover-item">
+				<div class="cover-num">01</div>
+				<p>The latest AI news that actually matters to business</p>
+			</div>
+			<div class="cover-item">
+				<div class="cover-num">02</div>
+				<p>How companies across industries are putting AI to work</p>
+			</div>
+			<div class="cover-item">
+				<div class="cover-num">03</div>
+				<p>Tools worth knowing about — and how to use them</p>
+			</div>
+			<div class="cover-item">
+				<div class="cover-num">04</div>
+				<p>Honest perspective on where things are headed</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- HOST -->
+<section class="host-section">
+	<div class="host-inner">
+		<p class="section-label">Your Host</p>
+		<h2 class="section-title">About Sam Silvey</h2>
+		<div class="host-card">
+			<div class="host-photo-wrap">
+				<div class="host-photo-placeholder">
+					<img
+						src="https://assets.cdn.filesafe.space/TKgGptvmqhh1PpxzM8RM/media/69bb12df0d06db700fcc6e2e.jpg"
+						alt="Sam Silvey" />
+				</div>
+			</div>
+			<div class="host-info">
+				<div class="host-name">Sam Silvey</div>
+				<div class="host-role">Founder &amp; CEO, Spectruss</div>
+				<p>
+					Sam is the founder and CEO of Spectruss, a full-service
+					marketing agency. With over 14 years in business, he's
+					watched entire industries transform and has spent the last
+					few years deep in the AI space — constantly testing,
+					researching, and applying what he learns directly to his
+					work.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- FOOTER -->
+<footer>&copy; 2026 Spectruss &nbsp;·&nbsp; All Rights Reserved</footer>
+
+</body>
+</html>
